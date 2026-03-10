@@ -1,27 +1,23 @@
 chrome.runtime.onMessage.addListener((msg) => {
+  if (msg.action !== "uncheckRows") return;
 
-  if (msg.action !== "processNames") return;
-
-  const names = msg.names.map(n => String(n).toLowerCase());
+  const names = new Set(msg.names);
 
   const rows = document.querySelectorAll("table tr");
 
-  rows.forEach(row => {
+  rows.forEach((row) => {
+    const nameCell = row.cells[0];
+    if (!nameCell) return;
 
-    const text = row.innerText.toLowerCase();
+    const name = nameCell.innerText.trim().toLowerCase();
 
-    const match = names.find(n => text.includes(n));
+    if (names.has(name)) {
+      const checkboxes = row.querySelectorAll('input[type="checkbox"]');
 
-    if (match) {
-
-      const checkbox = row.querySelector('input[type="checkbox"]');
-
-      if (checkbox) {
-        checkbox.checked = false;   // uncheck it
-      }
-
+      checkboxes.forEach((cb) => {
+        cb.checked = false;
+        cb.dispatchEvent(new Event("change", { bubbles: true }));
+      });
     }
-
   });
-
 });
