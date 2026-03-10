@@ -1,0 +1,38 @@
+body{
+font-family: Arial;
+margin:40px;
+}
+
+.login-box input{
+margin:5px;
+padding:8px;
+}
+
+button{
+padding:8px 12px;
+margin:10px 0;
+cursor:pointer;
+}
+
+table{
+border-collapse: collapse;
+width:400px;
+margin-top:20px;
+}
+
+th,td{
+border:1px solid #ccc;
+padding:10px;
+text-align:left;
+}
+
+#pagination{
+margin-top:15px;
+}
+
+.page-btn{
+padding:6px 10px;
+margin-right:5px;
+border:1px solid #ccc;
+cursor:pointer;
+}
